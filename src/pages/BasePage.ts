@@ -1,0 +1,39 @@
+import { Page, Locator } from '@playwright/test';
+
+export abstract class BasePage {
+  constructor(protected readonly page: Page) {}
+
+  abstract readonly url: string;
+
+  async navigate(): Promise<void> {
+    console.log('Navigating to', this.url);
+    await this.page.goto(this.url);
+  }
+
+  async waitForPageLoad(): Promise<void> {
+    await this.page.waitForLoadState('networkidle');
+  }
+
+  async getTitle(): Promise<string> {
+    return this.page.title();
+  }
+
+  async getUrl(): Promise<string> {
+    return this.page.url();
+  }
+
+  protected getByTestId(testId: string): Locator {
+    return this.page.getByTestId(testId);
+  }
+
+  protected getByRole(
+    role: Parameters<Page['getByRole']>[0],
+    options?: Parameters<Page['getByRole']>[1],
+  ): Locator {
+    return this.page.getByRole(role, options);
+  }
+
+  protected getByText(text: string | RegExp): Locator {
+    return this.page.getByText(text);
+  }
+}
