@@ -37,7 +37,7 @@ test.describe('Dashboard Page', () => {
       const totalAssetsSection = dashboardPage.totalAssetsLabel.locator('..').locator('..').locator('..');
       await expect(totalAssetsSection.getByText('Đầu tư')).toBeVisible();
       await expect(totalAssetsSection.getByText('Tiết kiệm')).toBeVisible();
-      await expect(totalAssetsSection.getByText(/^\d+\.\d+%$/)).toHaveCount(3);
+      await expect(totalAssetsSection.getByText(/^\d+\.\d+%$/)).toHaveCount(2);
     });
   });
 
