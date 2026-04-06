@@ -14,7 +14,7 @@ test.describe('Dashboard Page', () => {
 
     test('should highlight Dashboard as the active navigation item', async ({ dashboardPage, request }) => {
       await expect(dashboardPage.dashboardLink).toHaveAttribute('href', '/');
-      await expect(dashboardPage.dashboardLink).toHaveClass('active');
+      await expect(dashboardPage.dashboardLink).toContainClass('active');
     });
 
     test('should display the logged-in user name', async ({ dashboardPage }) => {
