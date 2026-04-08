@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps
       - name: Run tests
-        run: BROWSER=${{ inputs.browser }} npx playwright test --project=e2e
+        run: BROWSER=${{ inputs.browser }} npx playwright test --project=e2e --workers=4
 
       - name: Upload test results
         if: ${{ !cancelled() }}
